@@ -13,7 +13,7 @@ if [[ -d "$DEST/.dotfiles/.git" ]]; then
   ln -s "$DEST/.dotfiles/.bashrc" ~/
   ln -s "$DEST/.dotfiles/.gitconfig" ~/
 
-  ln -s "$DEST/.dotfiles/.config/*" ~/.config/
+  ln -s "$DEST/.dotfiles/.config/"* ~/.config/
 else
   echo "$DEST/.dotfiles does not exist."
 fi
