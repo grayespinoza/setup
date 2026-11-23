@@ -1,19 +1,19 @@
 #!/bin/bash -eu
 
-mkdir -p ~/.repo
-cd ~/.repo
-git clone https://github.com/grayespinoza/.dotfiles.git
-cd .dotfiles
+usage() {
+  echo "usage: $0 <destination>" >&2
+  exit 2
+}
 
-ln -s ~/.repo/.dotfiles/.bashrc ~/
-ln -s ~/.repo/.dotfiles/.gitconfig ~/
+[[ $# -eq 1 ]] || usage
 
-ln -s ~/.repo/.dotfiles/.config/foot ~/.config/
-ln -s ~/.repo/.dotfiles/.config/hypr ~/.config/
-ln -s ~/.repo/.dotfiles/.config/MangoHud ~/.config/
-ln -s ~/.repo/.dotfiles/.config/mpd ~/.config/
-ln -s ~/.repo/.dotfiles/.config/mpv ~/.config/
-ln -s ~/.repo/.dotfiles/.config/nvim ~/.config/
-ln -s ~/.repo/.dotfiles/.config/rmpc ~/.config/
-ln -s ~/.repo/.dotfiles/.config/waybar ~/.config/
-ln -s ~/.repo/.dotfiles/.config/yazi ~/.config/
+DEST=$1
+
+if [[ -d "$DEST/.dotfiles/.git" ]]; then
+  ln -s "$DEST/.dotfiles/.bashrc" ~/
+  ln -s "$DEST/.dotfiles/.gitconfig" ~/
+
+  ln -s "$DEST/.dotfiles/.config/*" ~/.config/
+else
+  echo "$DEST/.dotfiles does not exist."
+fi
