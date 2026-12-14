@@ -9,6 +9,10 @@ usage() {
 
 DEST=$1
 
+sudo pacman -Syu --noconfirm
+
+sudo pacman -S --noconfirm ttf-jetbrains-mono ttf-jetbrains-mono-nerd
+
 if [[ -d "$DEST/.dotfiles/.git" ]]; then
   ln -s "$DEST/.dotfiles/.bashrc" ~/
   ln -s "$DEST/.dotfiles/.gitconfig" ~/
